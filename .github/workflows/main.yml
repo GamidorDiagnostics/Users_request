@@ -1,0 +1,186 @@
+# .github/ISSUE_TEMPLATE/dev-request.yml  (in the "dev-requests" repository)
+name: בקשת פיתוח חדשה
+description: פתיחת פרויקט פיתוח חדש או העברת פרויקט קיים ל-GitHub הארגוני
+title: "[בקשת פיתוח] "
+labels: ["dev-request", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        מלאו את הטופס לפני שמתחילים לכתוב קוד. על סמך התשובות נקבעת רמת הסיכון, ונפתח עבורכם Repository מתבנית.
+        אין לכתוב בטופס סיסמאות, מפתחות, מידע אישי אמיתי או מידע רפואי.
+
+  # ---------- פרטי הפרויקט ----------
+  - type: input
+    id: project_name
+    attributes:
+      label: שם הפרויקט
+      placeholder: למשל, מעקב ביקורי שירות
+    validations:
+      required: true
+  - type: dropdown
+    id: department
+    attributes:
+      label: מחלקה
+      options: [IT, שירות, מעבדה, לוגיסטיקה, כספים, מכירות, אחר]
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: מה הבעיה ומה הפתרון יעשה?
+      description: שניים-שלושה משפטים
+    validations:
+      required: true
+  - type: dropdown
+    id: new_or_existing
+    attributes:
+      label: פרויקט חדש או קיים?
+      options: [חדש, קיים שצריך לעבור ל-GitHub]
+    validations:
+      required: true
+
+  # ---------- אנשים ----------
+  - type: input
+    id: business_owner
+    attributes:
+      label: Business Owner (בעל הצורך העסקי)
+      placeholder: שם ודוא"ל ארגוני
+    validations:
+      required: true
+  - type: input
+    id: developers
+    attributes:
+      label: מי כותב את הקוד?
+      placeholder: שמות ודוא"ל ארגוני
+    validations:
+      required: true
+  - type: input
+    id: technical_owner
+    attributes:
+      label: Technical Owner (מי יתחזק את הקוד), אם ידוע
+      description: מי שאינו מפתח מקצועי חייב Technical Owner לפני עלייה לייצור
+
+  # ---------- סוג וטכנולוגיה ----------
+  - type: dropdown
+    id: type
+    attributes:
+      label: סוג הפיתוח
+      options:
+        - סקריפט או אוטומציה
+        - אפליקציה פנימית (Web)
+        - API או אינטגרציה בין מערכות
+        - תוכנה למחשב (EXE)
+        - דרייבר, חומרה או רובוטיקה
+        - אחר
+    validations:
+      required: true
+  - type: dropdown
+    id: languages
+    attributes:
+      label: שפות וטכנולוגיות
+      multiple: true
+      options: [Python, C# / .NET, VB.NET, C++, JavaScript / TypeScript, PowerShell, אחר]
+  - type: dropdown
+    id: ai_tools
+    attributes:
+      label: כלי AI שבהם תשתמשו
+      multiple: true
+      options: [Claude / Claude Code, GitHub Copilot, ChatGPT (תוכנית עסקית), ללא AI]
+    validations:
+      required: true
+
+  # ---------- היכן ירוץ ומי ישתמש ----------
+  - type: dropdown
+    id: users
+    attributes:
+      label: מי ישתמש בפתרון?
+      options: [רק אני, הצוות או המחלקה שלי, כמה מחלקות, לקוחות או גורמים מחוץ לחברה]
+    validations:
+      required: true
+  - type: dropdown
+    id: runs_on
+    attributes:
+      label: היכן הפתרון ירוץ?
+      multiple: true
+      options: [המחשב שלי, מחשבי החברה (הפצה דרך Intune), Azure, אצל לקוח, מחובר לציוד או מכשיר]
+    validations:
+      required: true
+  - type: dropdown
+    id: internet
+    attributes:
+      label: האם הפתרון נגיש מהאינטרנט ללא כניסה ארגונית?
+      options: [לא, כן]
+    validations:
+      required: true
+
+  # ---------- מידע והרשאות ----------
+  - type: dropdown
+    id: data
+    attributes:
+      label: איזה מידע הפתרון קורא או שומר?
+      multiple: true
+      options:
+        - ללא מידע אמיתי (נתוני דמה)
+        - מידע פנימי (נהלים, מלאי, ללא פרטים אישיים)
+        - מידע מסחרי או מידע של לקוח (מחירים, חוזים)
+        - מידע אישי (שמות, טלפונים, דוא"ל)
+        - מידע רפואי או בעל רגישות מיוחדת
+    validations:
+      required: true
+  - type: dropdown
+    id: writes_to
+    attributes:
+      label: האם הפתרון כותב או משנה נתונים במערכות אחרות?
+      multiple: true
+      options: [לא, קורא בלבד, כותב ל-Priority, כותב ל-Microsoft 365, כותב למערכת אחרת]
+    validations:
+      required: true
+  - type: dropdown
+    id: privileges
+    attributes:
+      label: הרשאות שהפתרון צריך
+      options: [משתמש רגיל, מנהל מקומי במחשב, דרייבר Kernel, שליטה בציוד פיזי]
+    validations:
+      required: true
+  - type: dropdown
+    id: regulatory
+    attributes:
+      label: האם הפתרון עשוי להשפיע על אבחון, טיפול, בטיחות מטופל או התנהגות מכשור רפואי?
+      options: [לא, כן, לא בטוח]
+    validations:
+      required: true
+
+  # ---------- צרכים טכניים ----------
+  - type: dropdown
+    id: signing
+    attributes:
+      label: האם צריך חתימה דיגיטלית לקובץ EXE, MSI או דרייבר?
+      options: [לא, כן]
+    validations:
+      required: true
+  - type: dropdown
+    id: azure
+    attributes:
+      label: האם צריך לפרסם ב-Azure?
+      options: [לא, כן]
+    validations:
+      required: true
+  - type: textarea
+    id: external_services
+    attributes:
+      label: שירותים או ספקים חיצוניים (API, WhatsApp, ספק תוכנה)
+      description: רק שמות השירותים, בלי מפתחות או סיסמאות
+
+  # ---------- התחייבות ----------
+  - type: checkboxes
+    id: commitments
+    attributes:
+      label: התחייבות
+      options:
+        - label: הקוד יישמר רק ב-GitHub הארגוני
+          required: true
+        - label: לא אשמור בקוד ולא אזין לכלי AI סיסמאות, מפתחות או מידע אישי אמיתי
+          required: true
+        - label: קראתי את נוהל השימוש בכלי AI ואת נוהל הפיתוח
+          required: true
